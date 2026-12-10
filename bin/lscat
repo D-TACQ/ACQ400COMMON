@@ -1,7 +1,8 @@
 #!/bin/sh
 
-for file in *
-do
-	echo $file $(cat $file)
+for file in ${*:-*}; do
+    [-r "$file" ] && [ ! -d "$file" ] || continue
+    read -r val < "$file"
+    echo "$file $val"
 done
 
